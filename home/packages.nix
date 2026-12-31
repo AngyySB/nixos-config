@@ -34,6 +34,7 @@
     cargo
     stack
     ghc
+    cabal-install
     haskellPackages.hoogle
     python3
     go
@@ -48,6 +49,7 @@
     piper
     mpv
     anki
+    kdePackages.kdenlive
   ];
   programs.java = {
     enable = true;

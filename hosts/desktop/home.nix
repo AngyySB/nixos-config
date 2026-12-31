@@ -8,8 +8,26 @@
   wayland.windowManager.hyprland = {
     settings = {
       monitor = [
-        { output = "HDMI-A-2"; mode = "1920x1080@144"; position = "0x0"; scale = 1; }
-        { output = "HDMI-A-1"; mode = "1920x1080@180"; position = "1920x0"; scale = 1; }
+        # Uses the monitor's native resolution and refresh rate.
+        {
+          output = "HDMI-A-2";
+          mode = "preferred";
+          position = "0x0";
+          scale = 1;
+        }
+        {
+          output = "HDMI-A-1";
+          mode = "1920x1080@144";
+          position = "1920x0";
+          scale = 1;
+        }
+        # Any other monitor: native mode, placed automatically.
+        {
+          output = "";
+          mode = "preferred";
+          position = "auto";
+          scale = 1;
+        }
       ];
 
       config.input = {
@@ -18,11 +36,28 @@
       };
 
       workspace_rule = [
-        { workspace = "1"; monitor = "HDMI-A-1"; default = true; }
-        { workspace = "2"; monitor = "HDMI-A-1"; }
-        { workspace = "3"; monitor = "HDMI-A-2"; default = true; }
-        { workspace = "4"; monitor = "HDMI-A-2"; }
-        { workspace = "10"; monitor = "HDMI-A-1"; }
+        {
+          workspace = "1";
+          monitor = "HDMI-A-1";
+          default = true;
+        }
+        {
+          workspace = "2";
+          monitor = "HDMI-A-1";
+        }
+        {
+          workspace = "3";
+          monitor = "HDMI-A-2";
+          default = true;
+        }
+        {
+          workspace = "4";
+          monitor = "HDMI-A-2";
+        }
+        {
+          workspace = "10";
+          monitor = "HDMI-A-1";
+        }
       ];
     };
 

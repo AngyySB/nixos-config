@@ -63,26 +63,68 @@ in
       };
 
       window_rule = [
-        { match.class = "^(discord)$"; workspace = "3 silent"; }
-        { match.class = "^(steam)$"; workspace = "4 silent"; }
-        { match.class = "kitty"; opacity = "0.85"; }
-        { match.initial_class = "^(steam_app_.*)$"; workspace = "10"; }
+        {
+          match.class = "^(discord)$";
+          workspace = "3 silent";
+        }
+        {
+          match.class = "^(steam)$";
+          workspace = "4 silent";
+        }
+        {
+          match.class = "kitty";
+          opacity = "0.85";
+        }
+        {
+          match.initial_class = "^(steam_app_.*)$";
+          workspace = "10";
+        }
         # games launched from the Godot editor (window title "<Project> (DEBUG)")
-        { match.class = "^(Godot)$"; match.title = ".*\\(DEBUG\\)$"; workspace = "10"; }
+        {
+          match.class = "^(Godot)$";
+          match.title = ".*\\(DEBUG\\)$";
+          workspace = "10";
+        }
         {
           match.title = "^(Friends List)$";
           float = true;
           size = "400 600";
           move = "1400 700";
         }
+        {
+          match.title = "^(Gorilla)$";
+          float = true;
+          center = true;
+        }
       ];
 
       animation = [
-        { leaf = "workspaces"; enabled = false; }
-        { leaf = "layers"; enabled = false; }
-        { leaf = "fadeLayers"; enabled = false; }
-        { leaf = "windowsIn"; enabled = true; speed = 2; bezier = "default"; style = "popin 90%"; }
-        { leaf = "windowsOut"; enabled = true; speed = 2; bezier = "default"; style = "popin 90%"; }
+        {
+          leaf = "workspaces";
+          enabled = false;
+        }
+        {
+          leaf = "layers";
+          enabled = false;
+        }
+        {
+          leaf = "fadeLayers";
+          enabled = false;
+        }
+        {
+          leaf = "windowsIn";
+          enabled = true;
+          speed = 2;
+          bezier = "default";
+          style = "popin 90%";
+        }
+        {
+          leaf = "windowsOut";
+          enabled = true;
+          speed = 2;
+          bezier = "default";
+          style = "popin 90%";
+        }
       ];
     };
 

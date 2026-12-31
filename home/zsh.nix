@@ -12,6 +12,8 @@
       desk-reswitch = "git -C ~/nixos add -A && sudo nixos-rebuild switch --flake ~/nixos#nix-desktop";
       lap-reswitch = "git -C ~/nixos add -A && sudo nixos-rebuild switch --flake ~/nixos#nix-laptop";
       wifi = "nmtui";
+      # Usage: cabalnew <project-name>  (creates the directory with lib + exe)
+      cabalnew = "cabal init -n --libandexe";
     };
 
     plugins = [
@@ -23,6 +25,10 @@
     ];
     initContent = lib.mkAfter ''
               export ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="bg=244"
+              
+              v() {
+              nvim
+              }
 
               opengl() {
                 nix develop ~/nixos#opengl -c "$SHELL"
